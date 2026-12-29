@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2b5b84">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英文文法">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>學測英文文法 17 單元</title>
+  <style>
+    :root {
+      --primary: #2b5b84;
+      --primary-light: #e8f0f6;
+      --accent: #e67e22;
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #dc2626;
+      --err-bg: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      opacity: 0.88;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-sm {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:active {
+      background: var(--primary-light);
+    }
+
+    .unit-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .unit-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .unit-header:active {
+      background: #f9fafb;
+    }
+
+    .unit-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unit-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .unit-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .chevron {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .unit-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .unit-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    .unit-card.open .unit-body {
+      display: block;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .flash-item {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      margin: 8px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .flash-item.trap {
+      border-left-color: var(--accent);
+      background: #fff8f1;
+    }
+
+    .en {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* 練習分頁 */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    select {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .quiz-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .quiz-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .quiz-q {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .opt-btn:active {
+      background: var(--primary-light);
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #7f1d1d;
+    }
+
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .explain-box.show {
+      display: block;
+    }
+
+    /* 底部導覽列 */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-inner {
+      display: flex;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>學測英文文法 17 單元</h1>
+  <p id="header-sub">手機單欄折疊閃卡 · 支援離線複習</p>
+</header>
+
+<main class="container">
+  <!-- 複習分頁 -->
+  <section id="tab-study" class="tab-view active">
+    <div class="toolbar">
+      <span class="note">點擊單元標題展開 / 收合</span>
+      <div>
+        <button class="btn-sm" onclick="toggleAllUnits(true)">全部展開</button>
+        <button class="btn-sm" onclick="toggleAllUnits(false)">全部收合</button>
+      </div>
+    </div>
+    <div id="units-list"></div>
+  </section>
+
+  <!-- 練習分頁 -->
+  <section id="tab-practice" class="tab-view">
+    <div class="filter-row">
+      <select id="unit-filter" onchange="renderQuiz()">
+        <option value="all">全部單元 (共 40 題)</option>
+      </select>
+      <div class="score-pill" id="score-pill">答對 0 / 0</div>
+    </div>
+    <div class="toolbar">
+      <span class="note">點選選項立即對答案與解析</span>
+      <button class="btn-sm" onclick="resetQuiz()">重新作答</button>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" id="btn-study" onclick="switchTab('study')">
+      <span class="nav-icon">📚</span>
+      <span>文法複習</span>
+    </button>
+    <button class="nav-btn" id="btn-practice" onclick="switchTab('practice')">
+      <span class="nav-icon">✍️</span>
+      <span>練習測驗</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+const grammarUnits = [
+  {
+    id: 1,
+    title: "分詞與分詞構句",
+    sections: [
+      {
+        label: "一句話搞懂",
+        items: [
+          { text: "名詞後面的分詞，是在補充說明「哪一個」。名詞主動做動作用 V-ing，名詞接受動作用 p.p.。" },
+          { text: "the girl painting the wall（女孩在刷牆）", en: true },
+          { text: "the wall painted by the girl（牆被女孩刷）", en: true }
+        ]
+      },
+      {
+        label: "從關係子句縮短",
+        items: [
+          { text: "the man who is waiting outside → 刪 who is → the man waiting outside", en: true },
+          { text: "the road that leads to the farm → 刪 that, leads 改 leading → the road leading to the farm", en: true },
+          { text: "the bike which was stolen last week → 刪 which was → the bike stolen last week", en: true }
+        ]
+      },
+      {
+        label: "解題三步驟",
+        items: [
+          { text: "1. 找主要動詞：句子還沒有主要動詞，空格就填動詞，依時態和單複數變化。" },
+          { text: "2. 看名詞和動作的關係：主動選 V-ing，被動選 p.p.。" },
+          { text: "3. 還原檢查：補回 who/which（加 be 動詞），確認意思通順。" }
+        ]
+      },
+      {
+        label: "三個陷阱",
+        trap: true,
+        items: [
+          { text: "兩個主要動詞：✗ The dog barked at me is Max. → ✓ The dog barking at me is Max." },
+          { text: "不及物動詞沒有被動：✗ the changes happened now → ✓ the changes happening now" },
+          { text: "不只看「人或物」：物也能主動，例如 the bus going downtown。" }
+        ]
+      },
+      {
+        label: "分詞構句",
+        items: [
+          { text: "兩句主詞相同時，副詞子句可省略連接詞和主詞：主動用 V-ing，被動用 p.p.，比主要動詞早發生用 Having p.p.。" },
+          { text: "✓ Seeing the rain, we stayed inside.", en: true },
+          { text: "✗ Walking home, the rain started. → ✓ Walking home, I got caught in the rain." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "不定詞與動名詞",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "接 to V：want, decide, hope, plan, agree, refuse" },
+          { text: "接 V-ing：enjoy, finish, avoid, mind, practice, suggest" },
+          { text: "介系詞後面用 V-ing：be good at cooking" },
+          { text: "remember / forget + to V 是「要去做」，+ V-ing 是「做過了」" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "時態",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "先找時間詞：yesterday, ago 用過去式；since, so far 常用現在完成式。" },
+          { text: "by the time + 過去式，主要子句常用過去完成式。" },
+          { text: "時間和條件子句用現在式代替未來式。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "關係子句",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "人用 who，物用 which，「某人的」用 whose。" },
+          { text: "地點、時間後面是完整句時用 where、when。" },
+          { text: "逗號後面和介系詞後面不用 that。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "連接詞、介系詞與「除了」",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "連接詞接句子，介系詞接名詞或 V-ing。" },
+          { text: "常見對照：because / because of、although / despite、while / during。" },
+          { text: "besides 是「除了…還有」，except 是「除了…以外都」。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "使役、感官與補語動詞",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "make / have / let + 受詞 + 原形 V" },
+          { text: "get + 人 + to V" },
+          { text: "have / get + 物 + p.p." },
+          { text: "see / hear + 受詞 + 原形（看到全程）或 V-ing（正在進行）" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "詞性變化",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "修飾動詞用副詞。" },
+          { text: "修飾名詞或接在 be 後面用形容詞。" },
+          { text: "冠詞、所有格後面的主詞或受詞用名詞。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "助動詞與固定片語",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "助動詞後接原形。" },
+          { text: "used to + V：過去常常、以前是。" },
+          { text: "be used to + V-ing：習慣於。" },
+          { text: "had better + V；cannot help + V-ing：忍不住。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    title: "比較",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "as + 原級 + as；比較級 + than；the + 最高級。" },
+          { text: "The + 比較級, the + 比較級（越…越…）。" },
+          { text: "比較級可用 much, far, even 加強，不能用 very。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    title: "被動語態",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "結構：be + p.p.，時態看 be 動詞。" },
+          { text: "happen, occur, appear 等不及物動詞沒有被動。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 11,
+    title: "平行結構",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "and, or, but 以及 not only...but also、either...or 前後要用相同形式。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 12,
+    title: "假設語氣與過去推測",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "與現在事實相反：If + 過去式（be 用 were）, would + V" },
+          { text: "與過去事實相反：If + had p.p., would have p.p." },
+          { text: "對過去的推測：must have p.p.（一定是）、may have p.p.（可能）、should have p.p.（本該）" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 13,
+    title: "句子骨架與插入語",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "先找主詞和主要動詞。兩個逗號或破折號中間的插入語可以先拿掉，再看句子結構。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 14,
+    title: "結果、程度與「無論」句型",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "so + 形容詞/副詞 + that；such + (a) + 形容詞 + 名詞 + that" },
+          { text: "too ... to V（太…而不能）；形容詞 + enough to V" },
+          { text: "however + 形容詞/副詞 = no matter how；whatever = no matter what" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 15,
+    title: "代名詞",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "it 指同一個東西；one 指同類的任一個。" },
+          { text: "比較時用 that（單數）、those（複數）代替前面的名詞。" },
+          { text: "兩者中一個是 one，另一個是 the other。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 16,
+    title: "名詞子句",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "名詞子句可當主詞或受詞，用 that、whether 或疑問詞開頭。" },
+          { text: "裡面用直述句語序（主詞 + 動詞）。" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 17,
+    title: "轉承副詞",
+    sections: [
+      {
+        label: "核心規則",
+        items: [
+          { text: "轉承副詞表示語意關係：however（然而）、therefore（因此）、moreover（此外）、otherwise（否則、原本會另外）。" },
+          { text: "它不是連接詞，不能只用逗號連接兩個完整句子。" }
+        ]
+      }
+    ]
+  }
+];
+
+const quizBank = [
+  // 第1單元
+  { unit: 1, src: "114學測第12題", q: "With their plan ___ by the rain, the two dozen participants squeezed into the living room.", opts: ["facilitated", "disrupted", "disclosed", "fulfilled"], ans: 1, exp: "計畫是「被」雨打亂的。" },
+  { unit: 1, src: "110學測第20題", q: "Starting from April 2017, the pills were placed in 40 bird feeders ___ throughout the city.", opts: ["installing", "installed", "to install", "having installed"], ans: 1, exp: "餵食器是「被」設置的。" },
+  { unit: 1, src: "113學測第17題", q: "___ sticks or pea shooters, the human alarms would tour the streets, tap on windows, or blast them with dried peas, trying to wake paying customers in time for work.", opts: ["Aimed at", "Trained for", "Equipped with", "Exhausted by"], ans: 2, exp: "分詞構句，Equipped with 表示「配備著」。" },
+  { unit: 1, src: "110學測第28題", q: "___ already shrunk by 85% to a mere 0.5 square kilometers, Papua's glaciers will completely disappear within a decade, researchers have predicted.", opts: ["Have", "Had", "Having", "Having been"], ans: 2, exp: "Having p.p. 表示比主要動詞早發生。" },
+  { unit: 1, src: "112學測第18題", q: "However, with the absence of gravity in the outer space, our body fluids ___, shifting toward the upper body and the head.", opts: ["redistribute", "redistributed", "redistributing", "being redistributed"], ans: 0, exp: "空格是主要動詞，後面的 shifting 才是分詞。" },
+  // 第2單元
+  { unit: 2, src: "110學測第18題", q: "The city council originally proposed ___ the pigeon population by gathering the birds and shooting them.", opts: ["counting", "reducing", "displaying", "maintaining"], ans: 1, exp: "propose + V-ing，語意為提議減少鴿子數量。" },
+  { unit: 2, src: "109學測第24題", q: "This energy allowed the water ___ into the air, which looked just like sneezing!", opts: ["jump", "to jump", "jumping", "jumped"], ans: 1, exp: "allow + 受詞 + to V。" },
+  // 第3單元
+  { unit: 3, src: "114學測第11題", q: "None of them had any idea they were about to create a social innovation that ___ rapidly around the world.", opts: ["had spread", "would spread", "had been spreading", "would have spread"], ans: 1, exp: "從過去觀點看未來發展，用 would spread。" },
+  { unit: 3, src: "115學測第17題", q: "But the culinary art of dim sum ___, for it was considered inappropriate to pair tea with food.", opts: ["would hardly develop", "had yet to develop", "was fast developing", "had almost developed"], ans: 1, exp: "had yet to develop 表示當時尚未發展。" },
+  { unit: 3, src: "111學測第12題", q: "Since the 1970s, book towns like Hay-on-Wye ___ up all over the world.", opts: ["spring", "sprang", "had sprung", "have been springing"], ans: 3, exp: "since 表示持續至今，用現在完成進行式。" },
+  // 第4單元
+  { unit: 4, src: "113學測第12題", q: "They grade and report on the quality of products, customer service, and environment of the stores ___ they are assigned.", opts: ["in that", "with which", "for that", "to which"], ans: 3, exp: "be assigned to the stores，介系詞後用 which。" },
+  // 第5單元
+  { unit: 5, src: "115學測第11題", q: "White rhinoceroses, ___, do the same thing—only their choice of meeting place is a giant pile of poop.", opts: ["what is more", "it turns out", "in other words", "all in all"], ans: 1, exp: "it turns out 表示「結果原來」。" },
+  { unit: 5, src: "115學測第19題", q: "The small portions were designed to merely \"touch the heart,\" as the name literally means, and ___ were first enjoyed as snacks.", opts: ["if so", "as such", "by then", "in that"], ans: 1, exp: "as such 表示「因此、照這樣」。" },
+  { unit: 5, src: "112學測第15題", q: "___ decades of investigation, there is no consensus on exactly what causes the beautiful and mysterious phenomenon of crown shyness.", opts: ["For", "Besides", "Despite", "Concerning"], ans: 2, exp: "Despite 後接名詞，表示「儘管」。" },
+  { unit: 5, src: "111學測第16題", q: "The round windows are indeed pleasant to the eye, but they actually were designed for reasons ___ aesthetics.", opts: ["contrary to", "except for", "more of", "other than"], ans: 3, exp: "other than 表示「除了…以外」。" },
+  // 第6單元
+  { unit: 6, src: "111學測第15題", q: "As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to ___.", opts: ["get their worldwide fame", "conform to the new mode", "make their visitors satisfied", "keep the printed word alive"], ans: 3, exp: "keep + 受詞 + 形容詞（讓印刷文字繼續存在）。" },
+  // 第7單元
+  { unit: 7, src: "自編", q: "She spoke ___ at the meeting.", opts: ["confident", "confidently", "confidence", "confide"], ans: 1, exp: "修飾動詞 spoke 用副詞 confidently。" },
+  { unit: 7, src: "自編", q: "The ___ of the new rule surprised many students.", opts: ["introduce", "introductory", "introduction", "introduced"], ans: 2, exp: "冠詞 The 後面的主詞用名詞 introduction。" },
+  { unit: 7, src: "自編", q: "It is ___ to swim here.", opts: ["danger", "dangerously", "endanger", "dangerous"], ans: 3, exp: "接在 be 動詞後用形容詞 dangerous。" },
+  // 第8單元
+  { unit: 8, src: "111學測第17題", q: "In the early days of aviation, plane windows ___ square in shape.", opts: ["used to be", "were to be", "would have been", "must have been"], ans: 0, exp: "used to be 表示「以前是」。" },
+  { unit: 8, src: "自編", q: "You ___ better leave now.", opts: ["have", "would", "had", "should"], ans: 2, exp: "固定片語 had better + 原形 V。" },
+  { unit: 8, src: "自編", q: "I couldn't help ___ when I saw his hat.", opts: ["laugh", "to laugh", "laughed", "laughing"], ans: 3, exp: "cannot help + V-ing 表示「忍不住」。" },
+  // 第9單元
+  { unit: 9, src: "自編", q: "This box is ___ heavier than that one.", opts: ["very", "much", "more", "so"], ans: 1, exp: "比較級可用 much 加強，不能用 very。" },
+  { unit: 9, src: "自編", q: "The more you read, ___ you learn.", opts: ["more", "the more", "most", "the most"], ans: 1, exp: "The + 比較級, the + 比較級。" },
+  { unit: 9, src: "自編", q: "He runs as ___ as his brother.", opts: ["fast", "faster", "fastest", "more fast"], ans: 0, exp: "as + 原級 + as。" },
+  // 第10單元
+  { unit: 10, src: "115學測第18題", q: "It is ___ an enjoyable dining experience that can span hours.", opts: ["passed on to", "brought up as", "thought to have", "meant to be"], ans: 3, exp: "be meant to be 表示「旨在成為」。" },
+  { unit: 10, src: "109學測第16題", q: "Over the centuries, henna tattoos ___ used in weddings and holiday celebrations because they are thought to carry blessings from the gods.", opts: ["were being", "have been", "will be", "had to be"], ans: 1, exp: "Over the centuries 搭配現在完成被動 have been used。" },
+  { unit: 10, src: "112學測第20題", q: "Moreover, the effect is often ___ space motion sickness, headaches, and nausea.", opts: ["varied with", "brought about", "transferred from", "accompanied by"], ans: 3, exp: "be accompanied by 表示「伴隨著」。" },
+  // 第11單元
+  { unit: 11, src: "自編", q: "She likes swimming, hiking, and ___.", opts: ["to camp", "camping", "camp", "camped"], ans: 1, exp: "與 swimming, hiking 平行，用 camping。" },
+  { unit: 11, src: "自編", q: "He is not only smart but also ___.", opts: ["kindness", "kindly", "kind", "with kindness"], ans: 2, exp: "與形容詞 smart 平行，用 kind。" },
+  { unit: 11, src: "自編", q: "You can either call me or ___ an email.", opts: ["send", "sending", "to sending", "sent"], ans: 0, exp: "與原形動詞 call 平行，用 send。" },
+  // 第12單元
+  { unit: 12, src: "113學測第16題", q: "They ___ alarm clocks because adjustable alarms had been invented by the mid-19th century.", opts: ["must be using", "could have used", "had hardly used", "were mostly using"], ans: 1, exp: "could have used 表示過去「原本可以使用」。" },
+  { unit: 12, src: "110學測第25題", q: "If he was, the first bolt ___ enough.", opts: ["was", "had been", "would be", "would have been"], ans: 3, exp: "對過去的假設，結果子句用 would have been。" },
+  // 第13單元
+  { unit: 13, src: "112學測第11題", q: "It looks like a precisely engineered jigsaw puzzle, each branch growing just perfectly so it almost, ___, touches the neighboring tree.", opts: ["in no time", "by all means", "but not quite", "and pretty much"], ans: 2, exp: "插入語補充「幾乎碰到，但還差一點」。" },
+  // 第14單元
+  { unit: 14, src: "自編", q: "The box is ___ heavy that I can't lift it.", opts: ["so", "such", "too", "very"], ans: 0, exp: "so + 形容詞 + that。" },
+  { unit: 14, src: "自編", q: "It was ___ a good movie that we watched it twice.", opts: ["so", "such", "too", "very"], ans: 1, exp: "such + a + 形容詞 + 名詞 + that。" },
+  { unit: 14, src: "自編", q: "___ hard it is, I will not give up.", opts: ["Whatever", "Although", "However", "Despite"], ans: 2, exp: "however + 形容詞/副詞 = no matter how。" },
+  // 第15單元
+  { unit: 15, src: "自編", q: "I lost my pen, so I need to buy ___.", opts: ["it", "one", "them", "that"], ans: 1, exp: "one 指同類的任一個。" },
+  { unit: 15, src: "自編", q: "The population of Tokyo is larger than ___ of Paris.", opts: ["it", "one", "that", "those"], ans: 2, exp: "比較時用 that 代替前面單數名詞 population。" },
+  { unit: 15, src: "自編", q: "I have two cats. One is black, and ___ is white.", opts: ["another", "the other", "others", "the others"], ans: 1, exp: "兩者中一個是 one，另一個是 the other。" },
+  // 第16單元
+  { unit: 16, src: "自編", q: "___ he will come is still unknown.", opts: ["If", "Whether", "What", "Which"], ans: 1, exp: "名詞子句當主詞表示「是否」，用 Whether。" },
+  { unit: 16, src: "自編", q: "I don't understand ___ she said.", opts: ["that", "which", "what", "whether"], ans: 2, exp: "what = the thing(s) that，表「她說的話」。" },
+  { unit: 16, src: "自編", q: "Do you know where ___?", opts: ["he lives", "does he live", "lives he", "is he live"], ans: 0, exp: "名詞子句用直述句語序（主詞 + 動詞）。" },
+  // 第17單元
+  { unit: 17, src: "109學測第19題", q: "The painted henna crowns are amazing substitutes for the hats and wigs that the cancer patients would ___ use to cover their heads.", opts: ["moreover", "altogether", "namely", "otherwise"], ans: 3, exp: "otherwise 表示「否則、原本會另外」。" },
+  { unit: 17, src: "109學測第28題", q: "Many scientists, however, say there is no evidence that Blue Monday causes any more sadness than other specific days of the year. ___, the idea of Blue Monday persists.", opts: ["If so", "And yet", "On that", "With this"], ans: 1, exp: "And yet 表示轉折「然而」。" }
+];
+
+const answeredState = {};
+
+function renderUnits() {
+  const container = document.getElementById('units-list');
+  const filter = document.getElementById('unit-filter');
+  container.innerHTML = '';
+
+  grammarUnits.forEach((u) => {
+    const opt = document.createElement('option');
+    opt.value = u.id;
+    opt.textContent = `第${u.id}單元：${u.title}`;
+    filter.appendChild(opt);
+
+    const card = document.createElement('div');
+    card.className = 'unit-card';
+    card.id = `unit-card-${u.id}`;
+
+    let bodyHtml = '';
+    u.sections.forEach((sec) => {
+      bodyHtml += `<span class="section-label">${sec.label}</span>`;
+      sec.items.forEach((it) => {
+        bodyHtml += `<div class="flash-item ${sec.trap ? 'trap' : ''} ${it.en ? 'en' : ''}">${it.text}</div>`;
+      });
+    });
+
+    card.innerHTML = `
+      <button class="unit-header" onclick="toggleUnit(${u.id})">
+        <div class="unit-title-wrap">
+          <span class="unit-badge">Unit ${u.id}</span>
+          <span class="unit-title">${u.title}</span>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="unit-body">${bodyHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  // 更新全部題數標籤
+  filter.options[0].textContent = `全部單元 (共 ${quizBank.length} 題)`;
+}
+
+function toggleUnit(id) {
+  const el = document.getElementById(`unit-card-${id}`);
+  if (el) el.classList.toggle('open');
+}
+
+function toggleAllUnits(open) {
+  document.querySelectorAll('.unit-card').forEach((card) => {
+    card.classList.toggle('open', open);
+  });
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-view').forEach((el) => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach((el) => el.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`btn-${tab}`).classList.add('active');
+  document.getElementById('header-sub').textContent =
+    tab === 'study' ? '手機單欄折疊閃卡 · 支援離線複習' : '即時對答案與解析 · 熟練單元文法';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const val = document.getElementById('unit-filter').value;
+  const list = document.getElementById('quiz-list');
+  list.innerHTML = '';
+
+  const letters = ['A', 'B', 'C', 'D'];
+  quizBank.forEach((item, idx) => {
+    if (val !== 'all' && String(item.unit) !== val) return;
+
+    const chosen = answeredState[idx];
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+
+    let optsHtml = '';
+    item.opts.forEach((optText, oIdx) => {
+      let cls = 'opt-btn';
+      if (chosen !== undefined) {
+        if (oIdx === item.ans) cls += ' correct';
+        else if (oIdx === chosen) cls += ' wrong';
+      }
+      optsHtml += `<button class="${cls}" onclick="pickAnswer(${idx}, ${oIdx})">(${letters[oIdx]}) ${optText}</button>`;
+    });
+
+    card.innerHTML = `
+      <div class="quiz-meta">第 ${item.unit} 單元 · ${item.src}</div>
+      <div class="quiz-q">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explain-box ${chosen !== undefined ? 'show' : ''}">
+        <strong>解答：(${letters[item.ans]})</strong> — ${item.exp}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  updateScore();
+}
+
+function pickAnswer(qIdx, oIdx) {
+  if (answeredState[qIdx] !== undefined) return;
+  answeredState[qIdx] = oIdx;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  Object.keys(answeredState).forEach((k) => delete answeredState[k]);
+  renderQuiz();
+}
+
+function updateScore() {
+  const val = document.getElementById('unit-filter').value;
+  let total = 0;
+  let correct = 0;
+  quizBank.forEach((item, idx) => {
+    if (val !== 'all' && String(item.unit) !== val) return;
+    if (answeredState[idx] !== undefined) {
+      total++;
+      if (answeredState[idx] === item.ans) correct++;
+    }
+  });
+  document.getElementById('score-pill').textContent = `答對 ${correct} / ${total}`;
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+renderUnits();
+renderQuiz();
+</script>
+</body>
+</html>
